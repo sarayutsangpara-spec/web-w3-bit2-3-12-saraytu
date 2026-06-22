@@ -113,7 +113,7 @@
 
 <form  action="result.php" method="post">
     <label for="num2"> แกลลอน</label>
-    <input type="text"  name="p_name"> <br>
+    <input type="text"  name="p_gal"> <br>
     <!-- <label for="num">ลิตร </label> -->
     <!-- <input type="number" name="p_price"> <br> -->
    <!-- // <label for="num3">จำนวนสินค้า </label> -->

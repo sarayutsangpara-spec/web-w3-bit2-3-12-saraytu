@@ -4,108 +4,136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-    /* 1. ตั้งค่าพื้นหลังของหน้าเว็บทั้งหมด */
+  <style>
+    /* 1. รีเซ็ตระบบ และตั้งค่าพื้นหลังแบบ Gradient นุ่มนวล */
     body {
         font-family: 'Kanit', 'Segoe UI', system-ui, -apple-system, sans-serif;
-        /* เปลี่ยนสีพื้นหลังตรงนี้ได้เลย (ปัจจุบันเป็นสีกรมท่าไล่เฉดสวยๆ) */
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        color: #4a5568;
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        color: #1e293b;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         min-height: 100vh;
         margin: 0;
-
-        
-        max-width: 420px;
-        width: 100%;
-        margin: 0 auto;
-        background: #ffffff; /* สีพื้นหลังของกล่องข้อความ */
-        padding: 35px;
-        border-radius: 16px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        line-height: 2;
-        font-size: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.8);
+        padding: 24px;
+        box-sizing: border-box;
     }
 
-    /* ネ้นข้อความหัวข้อตัวแรก (ชื่อสินค้า) ให้เด่นขึ้น */
-    body::first-line {
-        font-weight: 600;
-        color: #1a202c;
-    }
-
-    /* ตกแต่งปุ่มลิงก์กลับหน้าแรกให้เป็นสไตล์โมเดิร์น */
-    a {
-        display: block;
+    /* 2. หัวข้อ h1 ดีไซน์แคปซูล มีกรอบเส้นบางๆ ล้อมรอบ */
+    h1 {
+        font-size: 20px;
+        color: #0f172a;
+        margin-bottom: 28px;
         text-align: center;
-        margin-top: 30px;
-        padding: 12px 20px;
-        background: #4f46e5; /* สีน้ำเงินอินดิโก้สุดฮิต */
-        color: #ffffff !important;
-        text-decoration: none;
-        border-radius: 10px;
-        font-weight: 500;
-        font-size: 15px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        padding: 12px 28px;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        border: 1.5px solid #cbd5e1; /* กรอบ h1 ชัดเจนขึ้น */
         letter-spacing: 0.5px;
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-        transition: all 0.3s ease;
     }
 
-    /* เอฟเฟกต์ตอนเอาเมาส์ไปชี้ที่ปุ่ม */
-    a:hover {
-        background: #4338ca;
-        transform: translateY(-2px); /* ลอยขึ้นเล็กน้อย */
-        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+    /* 3. ตัวฟอร์มกล่องขาวพรีเมียม เพิ่มกรอบเส้นคู่สีโมเดิร์น */
+    form {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 20px;
+        /* ใส่กรอบสีเทาอ่อนแบบคมชัด */
+        border: 2px solid #cbd5e1; 
+        box-shadow: 
+            0 4px 6px -1px rgba(0, 0, 0, 0.02),
+            0 10px 15px -3px rgba(15, 23, 42, 0.05);
+        max-width: 380px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* เวลาเมาส์ชี้ กรอบของฟอร์มจะเปลี่ยนเป็นสี Indigo เท่ๆ */
+    form:hover {
+        transform: translateY(-4px);
+        border-color: #6366f1;
+        box-shadow: 0 20px 30px rgba(79, 70, 229, 0.1);
+    }
+
+    /* 4. จัดแต่งข้อความ Label */
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: #64748b;
+        letter-spacing: 0.3px;
+    }
+
+    /* 5. กล่องกรอกข้อมูล (Input) เพิ่มความหนาของกรอบให้คมชัด */
+    input[type="text"] {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 16px;
+        border: 2px solid #cbd5e1; /* กรอบหนา 2px คมๆ */
+        border-radius: 12px;
+        box-sizing: border-box;
+        outline: none;
+        transition: all 0.2s ease-in-out;
+        background-color: #f8fafc;
+        color: #0f172a;
+    }
+
+    /* ตอนคลิกพิมพ์ กรอบจะเปลี่ยนสีและเรืองแสง */
+    input[type="text"]:focus {
+        border-color: #4f46e5;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1.5);
+    }
+
+    /* 6. ปุ่มกดส่งค่า (ปุ่มคำนวณ) */
+    input[type="submit"] {
+        width: 100%;
+        margin-top: 24px;
+        padding: 14px;
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* เอฟเฟกต์ปุ่มตอนเมาส์ชี้ */
+    input[type="submit"]:hover {
+        background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
     }
 
     /* เอฟเฟกต์ตอนกดปุ่ม */
-    a:active {
-        transform: translateY(0);
+    input[type="submit"]:active {
+        transform: translateY(1px);
+        box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
     }
 
-    /* ===================================================
-       โค้ดที่เติมต่อท้ายเพื่อซ่อมแซมและตกแต่งให้สวยขึ้นโดยไม่แก้ของเดิม 
-       =================================================== */
-    
-    /* ซ่อมแซมหน้าจอ: ใช้ html ในการรับสีพื้นหลังกรมท่าไล่เฉดแทน เพื่อไม่ให้โดน body อันที่สองทับ */
-    html {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    /* ปรับปรุงฟอนต์ให้อ่านง่าย มีมิติ และสบายตาขึ้น */
-    body {
-        font-family: 'Kanit', sans-serif !important;
-        color: #334155 !important;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important; /* ปรับเงากล่องขาวให้ฟุ้งสวยขึ้น */
-    }
-
-    /* เพิ่มเส้นคั่นดีไซน์สวยๆ ก่อนถึงส่วนราคาที่ต้องจ่าย */
-    body {
-        position: relative;
-    }
-</style>
-    
+        </style>
 </head>
 <body>
 
 <?php
-$p_name = $_POST["p_name"];
-$p_price = $_POST["p_price"];
-$p_qty = $_POST["p_qty"];
+$p_gal = $_POST["p_gal"];
+// $p_price = $_POST["p_price"];
+// $p_qty = $_POST["p_qty"];
 
-echo "ชื่อสินค้า : $p_name <br>";
+echo "gal : $p_gal <br>";
 // echo "ราคาสินค้า : $p_price <br>";
 // echo "จำนวนสินค้า : $p_qty <br>";
 
-     $total = $p_name * 3.785 ;
-    echo "ราคาที่ต้องจ่าย : " . $total . " <br>";
+     $total = $p_gal * 3.785 ;
+    echo "L : " . $total . " <br>";
 ?>
 
 <a href="index.php">กลับไปหน้าแรก</a>
